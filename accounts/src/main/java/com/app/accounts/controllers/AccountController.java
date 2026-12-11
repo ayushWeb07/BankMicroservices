@@ -4,10 +4,13 @@ import com.app.accounts.dtos.ClientResponseDto;
 import com.app.accounts.dtos.accounts.AccountRequestDto;
 import com.app.accounts.dtos.accounts.AccountResponseDto;
 import com.app.accounts.services.accounts.IAccountService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,11 +18,12 @@ import java.util.List;
 @RestController
 @RequestMapping(value = "/api/accounts", produces = {MediaType.APPLICATION_JSON_VALUE})
 @RequiredArgsConstructor
+@Validated
 public class AccountController {
     private final IAccountService accountService;
 
     @PostMapping
-    public ResponseEntity<ClientResponseDto> createAccount(@RequestBody AccountRequestDto accountRequestDto) {
+    public ResponseEntity<ClientResponseDto> createAccount(@Valid @RequestBody AccountRequestDto accountRequestDto) {
         this.accountService.createAccount(accountRequestDto);
 
         ClientResponseDto clientResponse= new ClientResponseDto(
@@ -42,7 +46,7 @@ public class AccountController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<AccountResponseDto> findAccountById(@PathVariable("id") Long id) {
+    public ResponseEntity<AccountResponseDto> findAccountById(@PathVariable("id") @Positive Long id) {
         AccountResponseDto accountResponse= this.accountService.findAccountById(id);
 
         return ResponseEntity
@@ -51,7 +55,7 @@ public class AccountController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<ClientResponseDto> updateAccountById(@PathVariable("id") Long id, @RequestBody AccountRequestDto accountRequestDto) {
+    public ResponseEntity<ClientResponseDto> updateAccountById(@PathVariable("id") @Positive Long id, @Valid @RequestBody AccountRequestDto accountRequestDto) {
         this.accountService.updateAccountById(id, accountRequestDto);
 
         ClientResponseDto clientResponse= new ClientResponseDto(
@@ -65,7 +69,7 @@ public class AccountController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<ClientResponseDto> deleteAccount(@PathVariable("id") Long id) {
+    public ResponseEntity<ClientResponseDto> deleteAccount(@PathVariable("id") @Positive Long id) {
         this.accountService.deleteAccount(id);
 
         ClientResponseDto clientResponse= new ClientResponseDto(
