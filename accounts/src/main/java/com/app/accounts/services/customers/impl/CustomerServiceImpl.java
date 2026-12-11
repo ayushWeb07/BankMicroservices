@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -39,9 +40,12 @@ public class CustomerServiceImpl implements ICustomerService {
 
     @Override
     public void createCustomer(CustomerRequestDto customerRequestDto) {
-        // check if customer already exists by email
-        this.customerRepository.findByEmail(customerRequestDto.email())
-                .orElseThrow(() -> new ResourceAlreadyExistsException(String.format("Customer already exists with email: %s", customerRequestDto.email())));
+        // check if customer already exists by such email
+        Optional<CustomerEntity> optionalCustomer= this.customerRepository.findByEmail(customerRequestDto.email());
+
+        if (optionalCustomer.isPresent()) {
+            throw new ResourceAlreadyExistsException(String.format("Customer already exists with email: %s", customerRequestDto.email()));
+        }
 
         CustomerEntity newCustomerEntity= this.customerMapper.toEntity(customerRequestDto);
         this.customerRepository.save(newCustomerEntity);
@@ -49,6 +53,7 @@ public class CustomerServiceImpl implements ICustomerService {
 
     @Override
     public CustomerResponseDto updateCustomerById(Long id, CustomerRequestDto customerRequestDto) {
+        // check if customer even exists by such id
         CustomerEntity existingCustomerEntity= this.customerRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(String.format("Customer not found with id: %d", id)));
 
@@ -57,9 +62,12 @@ public class CustomerServiceImpl implements ICustomerService {
         }
 
         if (customerRequestDto.email() != null) {
-            // check if customer already exists by email
-            this.customerRepository.findByEmail(customerRequestDto.email())
-                    .orElseThrow(() -> new ResourceAlreadyExistsException(String.format("Customer already exists with email: %s", customerRequestDto.email())));
+            // check if customer already exists by such email
+            Optional<CustomerEntity> optionalCustomer= this.customerRepository.findByEmail(customerRequestDto.email());
+
+            if (optionalCustomer.isPresent()) {
+                throw new ResourceAlreadyExistsException(String.format("Customer already exists with email: %s", customerRequestDto.email()));
+            }
 
             existingCustomerEntity.setEmail(customerRequestDto.email());
         }
@@ -70,6 +78,7 @@ public class CustomerServiceImpl implements ICustomerService {
 
     @Override
     public void deleteCustomer(Long id) {
+        // check if customer even exists by such id
         CustomerEntity existingCustomerEntity= this.customerRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(String.format("Customer not found with id: %d", id)));
 

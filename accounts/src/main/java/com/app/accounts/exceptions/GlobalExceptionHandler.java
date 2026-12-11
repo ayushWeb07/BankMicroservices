@@ -15,42 +15,42 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponseDto> handleResourceNotFoundException(ResourceNotFoundException exception, WebRequest webRequest) {
         ErrorResponseDto errorResponseDto= new ErrorResponseDto(
-                HttpStatus.NOT_FOUND,
+                HttpStatus.NOT_FOUND.toString(),
                 exception.getMessage(),
                 webRequest.getDescription(false),
                 LocalDateTime.now()
         );
 
         return ResponseEntity
-                .status(errorResponseDto.errorCode())
+                .status(HttpStatus.NOT_FOUND)
                 .body(errorResponseDto);
     }
 
     @ExceptionHandler(ResourceAlreadyExistsException.class)
     public ResponseEntity<ErrorResponseDto> handleResourceAlreadyExistsException(ResourceAlreadyExistsException exception, WebRequest webRequest) {
         ErrorResponseDto errorResponseDto= new ErrorResponseDto(
-                HttpStatus.BAD_REQUEST,
+                HttpStatus.BAD_REQUEST.toString(),
                 exception.getMessage(),
                 webRequest.getDescription(false),
                 LocalDateTime.now()
         );
 
         return ResponseEntity
-                .status(errorResponseDto.errorCode())
+                .status(HttpStatus.BAD_REQUEST)
                 .body(errorResponseDto);
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseDto> handleAllOtherExceptions(Exception exception, WebRequest webRequest) {
         ErrorResponseDto errorResponseDto= new ErrorResponseDto(
-                HttpStatus.INTERNAL_SERVER_ERROR,
+                HttpStatus.INTERNAL_SERVER_ERROR.toString(),
                 exception.getMessage(),
                 webRequest.getDescription(false),
                 LocalDateTime.now()
         );
 
         return ResponseEntity
-                .status(errorResponseDto.errorCode())
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(errorResponseDto);
     }
 }

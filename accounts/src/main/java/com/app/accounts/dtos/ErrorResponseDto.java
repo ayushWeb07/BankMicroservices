@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public record ErrorResponseDto(
-    HttpStatus errorCode,
+    String errorCode,
     String message,
     String apiPath,
     LocalDateTime timestamp

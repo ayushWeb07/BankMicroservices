@@ -4,6 +4,7 @@ import com.app.accounts.dtos.accounts.AccountRequestDto;
 import com.app.accounts.dtos.accounts.AccountResponseDto;
 import com.app.accounts.entities.AccountEntity;
 import com.app.accounts.entities.CustomerEntity;
+import com.app.accounts.exceptions.ResourceAlreadyExistsException;
 import com.app.accounts.exceptions.ResourceNotFoundException;
 import com.app.accounts.mappers.AccountMapper;
 import com.app.accounts.repositories.AccountRepository;
@@ -13,6 +14,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -42,9 +44,16 @@ public class AccountServiceImpl implements IAccountService {
 
     @Override
     public void createAccount(AccountRequestDto accountRequestDto) {
-        // find the customer first
+        // check if customer even exists by such id
         this.customerRepository.findById(accountRequestDto.customerId())
                         .orElseThrow(() -> new ResourceNotFoundException(String.format("Customer not found with id: %d", accountRequestDto.customerId())));
+
+        // check if account already exists for such customer id
+        Optional<AccountEntity> optionalAccount= this.accountRepository.findByCustomerId(accountRequestDto.customerId());
+
+        if (optionalAccount.isPresent()) {
+            throw new ResourceAlreadyExistsException(String.format("Account already exists for customer with id: %d", accountRequestDto.customerId()));
+        }
 
         AccountEntity newAccountEntity= this.accountMapper.toEntity(accountRequestDto);
         this.accountRepository.save(newAccountEntity);
@@ -52,6 +61,7 @@ public class AccountServiceImpl implements IAccountService {
 
     @Override
     public AccountResponseDto updateAccountById(Long id, AccountRequestDto accountRequestDto) {
+        // check if account even exists by such id
         AccountEntity existingAccountEntity= this.accountRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(String.format("Account not found with id: %d", id)));
 
@@ -64,9 +74,16 @@ public class AccountServiceImpl implements IAccountService {
         }
 
         if (accountRequestDto.customerId() != null) {
-            // find the customer first
+            // check if customer even exists by such id
             this.customerRepository.findById(accountRequestDto.customerId())
                     .orElseThrow(() -> new ResourceNotFoundException(String.format("Customer not found with id: %d", accountRequestDto.customerId())));
+
+            // check if account already exists for such customer id
+            Optional<AccountEntity> optionalAccount= this.accountRepository.findByCustomerId(accountRequestDto.customerId());
+
+            if (optionalAccount.isPresent()) {
+                throw new ResourceAlreadyExistsException(String.format("Account already exists for customer with id: %d", accountRequestDto.customerId()));
+            }
 
             existingAccountEntity.setCustomerId(accountRequestDto.customerId());
         }
@@ -77,6 +94,7 @@ public class AccountServiceImpl implements IAccountService {
 
     @Override
     public void deleteAccount(Long id) {
+        // check if account even exists by such id
         AccountEntity existingAccountEntity= this.accountRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(String.format("Account not found with id: %d", id)));
 

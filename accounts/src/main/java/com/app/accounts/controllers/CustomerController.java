@@ -1,0 +1,34 @@
+package com.app.accounts.controllers;
+
+import com.app.accounts.dtos.ClientResponseDto;
+import com.app.accounts.dtos.customers.CustomerRequestDto;
+import com.app.accounts.services.customers.ICustomerService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping(value = "/api/customers", produces = {MediaType.APPLICATION_JSON_VALUE})
+@RequiredArgsConstructor
+public class CustomerController {
+    private final ICustomerService customerService;
+
+    @PostMapping
+    public ResponseEntity<ClientResponseDto> createCustomer(@RequestBody CustomerRequestDto customerRequestDto) {
+        this.customerService.createCustomer(customerRequestDto);
+
+        ClientResponseDto clientResponse= new ClientResponseDto(
+            HttpStatus.CREATED.toString(),
+    "Successfully created the new customer"
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(clientResponse);
+    }
+}
