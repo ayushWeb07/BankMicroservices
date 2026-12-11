@@ -3,10 +3,7 @@ package com.app.accounts.controllers;
 import com.app.accounts.dtos.ClientResponseDto;
 import com.app.accounts.dtos.accounts.AccountRequestDto;
 import com.app.accounts.dtos.accounts.AccountResponseDto;
-import com.app.accounts.dtos.customers.CustomerRequestDto;
-import com.app.accounts.dtos.customers.CustomerResponseDto;
 import com.app.accounts.services.accounts.IAccountService;
-import com.app.accounts.services.customers.ICustomerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -51,5 +48,33 @@ public class AccountController {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(accountResponse);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ClientResponseDto> updateAccountById(@PathVariable("id") Long id, @RequestBody AccountRequestDto accountRequestDto) {
+        this.accountService.updateAccountById(id, accountRequestDto);
+
+        ClientResponseDto clientResponse= new ClientResponseDto(
+                HttpStatus.OK.toString(),
+                "Successfully updated the existing account"
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(clientResponse);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ClientResponseDto> deleteAccount(@PathVariable("id") Long id) {
+        this.accountService.deleteAccount(id);
+
+        ClientResponseDto clientResponse= new ClientResponseDto(
+                HttpStatus.OK.toString(),
+                "Successfully deleted the account"
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(clientResponse);
     }
 }

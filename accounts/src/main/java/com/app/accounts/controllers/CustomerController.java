@@ -49,4 +49,32 @@ public class CustomerController {
                 .status(HttpStatus.OK)
                 .body(customerResponse);
     }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ClientResponseDto> updateCustomerById(@PathVariable("id") Long id, @RequestBody CustomerRequestDto customerRequestDto) {
+        this.customerService.updateCustomerById(id, customerRequestDto);
+
+        ClientResponseDto clientResponse= new ClientResponseDto(
+                HttpStatus.OK.toString(),
+                "Successfully updated the existing customer"
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(clientResponse);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ClientResponseDto> deleteCustomer(@PathVariable("id") Long id) {
+        this.customerService.deleteCustomer(id);
+
+        ClientResponseDto clientResponse= new ClientResponseDto(
+                HttpStatus.OK.toString(),
+                "Successfully deleted the customer"
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(clientResponse);
+    }
 }

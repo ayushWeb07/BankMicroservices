@@ -52,7 +52,7 @@ public class CustomerServiceImpl implements ICustomerService {
     }
 
     @Override
-    public CustomerResponseDto updateCustomerById(Long id, CustomerRequestDto customerRequestDto) {
+    public void updateCustomerById(Long id, CustomerRequestDto customerRequestDto) {
         // check if customer even exists by such id
         CustomerEntity existingCustomerEntity= this.customerRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(String.format("Customer not found with id: %d", id)));
@@ -72,8 +72,7 @@ public class CustomerServiceImpl implements ICustomerService {
             existingCustomerEntity.setEmail(customerRequestDto.email());
         }
 
-        CustomerEntity savedCustomerEntity= this.customerRepository.save(existingCustomerEntity);
-        return this.customerMapper.toResponseDto(savedCustomerEntity);
+        this.customerRepository.save(existingCustomerEntity);
     }
 
     @Override

@@ -60,7 +60,7 @@ public class AccountServiceImpl implements IAccountService {
     }
 
     @Override
-    public AccountResponseDto updateAccountById(Long id, AccountRequestDto accountRequestDto) {
+    public void updateAccountById(Long id, AccountRequestDto accountRequestDto) {
         // check if account even exists by such id
         AccountEntity existingAccountEntity= this.accountRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(String.format("Account not found with id: %d", id)));
@@ -88,8 +88,7 @@ public class AccountServiceImpl implements IAccountService {
             existingAccountEntity.setCustomerId(accountRequestDto.customerId());
         }
 
-        AccountEntity savedAccountEntity= this.accountRepository.save(existingAccountEntity);
-        return this.accountMapper.toResponseDto(savedAccountEntity);
+        this.accountRepository.save(existingAccountEntity);
     }
 
     @Override

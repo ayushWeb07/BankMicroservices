@@ -9,6 +9,6 @@ public interface ICustomerService {
     List<CustomerResponseDto> findAllCustomers();
     CustomerResponseDto findCustomerById(Long id);
     void createCustomer(CustomerRequestDto customerRequestDto);
-    CustomerResponseDto updateCustomerById(Long id, CustomerRequestDto customerRequestDto);
+    void updateCustomerById(Long id, CustomerRequestDto customerRequestDto);
     void deleteCustomer(Long id);
 }

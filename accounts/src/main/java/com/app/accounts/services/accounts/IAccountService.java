@@ -9,6 +9,6 @@ public interface IAccountService {
     List<AccountResponseDto> findAllAccounts();
     AccountResponseDto findAccountById(Long id);
     void createAccount(AccountRequestDto accountRequestDto);
-    AccountResponseDto updateAccountById(Long id, AccountRequestDto accountRequestDto);
+    void updateAccountById(Long id, AccountRequestDto accountRequestDto);
     void deleteAccount(Long id);
 }
