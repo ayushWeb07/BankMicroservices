@@ -8,6 +8,7 @@ import java.util.List;
 public interface ICustomerService {
     List<CustomerResponseDto> findAllCustomers();
     CustomerResponseDto findCustomerById(Long id);
+    CustomerResponseDto findCustomerByEmail(String email);
     void createCustomer(CustomerRequestDto customerRequestDto);
     void updateCustomerById(Long id, CustomerRequestDto customerRequestDto);
     void deleteCustomer(Long id);
