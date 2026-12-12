@@ -48,6 +48,16 @@ public class LoanServiceImpl implements ILoanService {
     }
 
     @Override
+    public List<LoanResponseDto> findAllLoansByCustomerEmail(String customerEmail) {
+        List<LoanEntity> loanEntities = this.loanRepository.findAllByCustomerEmail(customerEmail);
+
+        return loanEntities
+                .stream()
+                .map(this.loanMapper::toResponseDto)
+                .toList();
+    }
+
+    @Override
     public void createLoan(LoanRequestDto loanRequestDto) {
         // check if loan already exists by such loanNumber
         Optional<LoanEntity> optionalLoan= this.loanRepository.findByLoanNumber(loanRequestDto.loanNumber());

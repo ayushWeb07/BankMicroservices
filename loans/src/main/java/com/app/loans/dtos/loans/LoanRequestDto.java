@@ -1,16 +1,19 @@
 package com.app.loans.dtos.loans;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 @Schema(
         name = "Loan Request Payload",
         description = "Request payload for creating a new loan"
 )
 public record LoanRequestDto(
+        @Schema(description = "Customer email for the loan", example = "ayush@doe.com")
+        @NotBlank(message = "Customer email is required")
+        @Size(min = 3, max = 50, message = "Customer email must have 3-50 characters")
+        @Email(message = "Email must be in valid format")
+        String customerEmail,
+
         @Schema(description = "Number of the loan", example = "1212")
         @NotBlank(message = "Loan number is required")
         @Size(min = 3, max = 100, message = "Loan number must have 3-100 characters")

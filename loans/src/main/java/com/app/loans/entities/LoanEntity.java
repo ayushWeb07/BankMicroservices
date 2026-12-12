@@ -18,6 +18,9 @@ public class LoanEntity extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "customer_email", nullable = false, length = 50)
+    private String customerEmail;
+
     @Column(name = "loan_number", nullable = false, length = 100)
     private String loanNumber;
 

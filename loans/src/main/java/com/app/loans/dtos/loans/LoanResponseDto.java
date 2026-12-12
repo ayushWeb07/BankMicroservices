@@ -16,6 +16,9 @@ public record LoanResponseDto(
         @Schema(description = "ID of the loan", example = "200")
         Long id,
 
+        @Schema(description = "Customer email for the loan", example = "ayush@doe.com")
+        String customerEmail,
+
         @Schema(description = "Number of the loan", example = "1212")
         String loanNumber,
 

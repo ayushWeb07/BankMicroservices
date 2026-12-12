@@ -10,6 +10,7 @@ public class LoanMapper {
     public LoanEntity toEntity(LoanRequestDto loanRequestDto) {
         LoanEntity loanEntity= new LoanEntity();
 
+        loanEntity.setCustomerEmail(loanRequestDto.customerEmail());
         loanEntity.setLoanNumber(loanRequestDto.loanNumber());
         loanEntity.setLoanType(loanRequestDto.loanType());
         loanEntity.setTotalLoan(loanRequestDto.totalLoan());
@@ -22,6 +23,7 @@ public class LoanMapper {
     public LoanResponseDto toResponseDto(LoanEntity loanEntity) {
         return new LoanResponseDto(
                 loanEntity.getId(),
+                loanEntity.getCustomerEmail(),
                 loanEntity.getLoanNumber(),
                 loanEntity.getLoanType(),
                 loanEntity.getTotalLoan(),
