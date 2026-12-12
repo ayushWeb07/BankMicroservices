@@ -1,10 +1,7 @@
 package com.app.cards.dtos.cards;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Positive;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 import java.io.Serializable;
 
@@ -16,6 +13,11 @@ import java.io.Serializable;
         description = "Request payload for updating an existing Card"
 )
 public record UpdateCardDto(
+        @Schema(description = "Customer email for the card", example = "ayush@doe.com")
+        @Size(min = 3, max = 50, message = "Customer email must have 3-50 characters")
+        @Email(message = "Email must be in valid format")
+        String customerEmail,
+
         @Schema(description = "Number of the card", example = "1212")
         @Size(min = 3, max = 100, message = "Car number must have 3-100 characters")
         String cardNumber,

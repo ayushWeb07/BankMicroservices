@@ -48,6 +48,16 @@ public class CardServiceImpl implements ICardService {
     }
 
     @Override
+    public List<CardResponseDto> findAllCardsByCustomerEmail(String customerEmail) {
+        List<CardEntity> cardEntities = this.cardRepository.findAllByCustomerEmail(customerEmail);
+
+        return cardEntities
+                .stream()
+                .map(this.cardMapper::toResponseDto)
+                .toList();
+    }
+
+    @Override
     public void createCard(CardRequestDto cardRequestDto) {
         // check if card already exists by such cardNumber
         Optional<CardEntity> optionalCard= this.cardRepository.findByCardNumber(cardRequestDto.cardNumber());
