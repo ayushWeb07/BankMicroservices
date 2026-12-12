@@ -6,7 +6,9 @@ import com.app.cards.dtos.cards.CardResponseDto;
 import com.app.cards.dtos.cards.UpdateCardDto;
 import com.app.cards.services.ICardService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -45,6 +47,16 @@ public class CardController {
                 .status(HttpStatus.OK)
                 .body(cards);
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<CardResponseDto> findCardByNumber(@RequestParam @NotBlank(message = "Car number is required") @Size(min = 3, max = 100, message = "Car number must have 3-100 characters") String cardNumber) {
+        CardResponseDto cardResponse= this.cardService.findCardByNumber(cardNumber);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(cardResponse);
+    }
+
 
     @GetMapping("/{id}")
     public ResponseEntity<CardResponseDto> findCardById(@PathVariable("id") @Positive Long id) {
