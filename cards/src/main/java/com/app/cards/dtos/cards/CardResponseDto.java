@@ -16,6 +16,9 @@ public record CardResponseDto(
         @Schema(description = "ID of the card", example = "1")
         Long id,
 
+        @Schema(description = "Customer email for the card", example = "ayush@doe.com")
+        String customerEmail,
+
         @Schema(description = "Number of the card", example = "1212")
         String cardNumber,
 

@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
@@ -69,13 +70,28 @@ public class CardController {
             responseCode = "200",
             description = "Successfully fetched the card by number"
     )
-    @GetMapping("/search")
+    @GetMapping("/search-by-card-number")
     public ResponseEntity<CardResponseDto> findCardByNumber(@RequestParam @NotBlank(message = "Car number is required") @Size(min = 3, max = 100, message = "Car number must have 3-100 characters") String cardNumber) {
         CardResponseDto cardResponse= this.cardService.findCardByNumber(cardNumber);
 
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(cardResponse);
+    }
+
+
+    @Operation(summary = "Fetch Cards by Customer Email", description = "Fetch all the cards by customer email")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Successfully fetched all the cards by customer emai;"
+    )
+    @GetMapping("/search-by-customer-email")
+    public ResponseEntity<List<CardResponseDto>> findAllCardsByCustomerEmail(@RequestParam @Size(min = 3, max = 50, message = "Customer email must have 3-50 characters") @Email(message = "Email must be in valid format") String customerEmail) {
+        List<CardResponseDto> cards= this.cardService.findAllCardsByCustomerEmail(customerEmail);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(cards);
     }
 
     @Operation(summary = "Find Card by Id", description = "Fetch a single card by id from request params")

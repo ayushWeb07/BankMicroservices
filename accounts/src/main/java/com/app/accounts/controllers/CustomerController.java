@@ -8,7 +8,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -58,6 +60,21 @@ public class CustomerController {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(customers);
+    }
+
+
+    @Operation(summary = "Search Customer by Email", description = "Fetch a single customer by email")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Successfully fetched the customer by email"
+    )
+    @GetMapping("/search")
+    public ResponseEntity<CustomerResponseDto> findCustomerByEmail(@RequestParam @Size(min = 3, max = 100, message = "Email must have 3-50 characters") @Email(message = "Email must be in valid format") String email) {
+        CustomerResponseDto customerResponse= this.customerService.findCustomerByEmail(email);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(customerResponse);
     }
 
 

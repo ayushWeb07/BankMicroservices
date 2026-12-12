@@ -39,6 +39,14 @@ public class CustomerServiceImpl implements ICustomerService {
     }
 
     @Override
+    public CustomerResponseDto findCustomerByEmail(String email) {
+        CustomerEntity customerEntity= this.customerRepository.findByEmail(email)
+                .orElseThrow(() -> new ResourceNotFoundException(String.format("Customer not found with email: %s", email)));
+
+        return this.customerMapper.toResponseDto(customerEntity);
+    }
+
+    @Override
     public void createCustomer(CustomerRequestDto customerRequestDto) {
         // check if customer already exists by such email
         Optional<CustomerEntity> optionalCustomer= this.customerRepository.findByEmail(customerRequestDto.email());

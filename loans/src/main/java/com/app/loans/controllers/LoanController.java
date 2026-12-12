@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
@@ -67,13 +68,27 @@ public class LoanController {
             responseCode = "200",
             description = "Successfully fetched the loan by number"
     )
-    @GetMapping("/search")
+    @GetMapping("/search-by-loan-number")
     public ResponseEntity<LoanResponseDto> findLoanByNumber(@RequestParam @NotBlank(message = "Loan number is required") @Size(min = 3, max = 100, message = "Car number must have 3-100 characters") String loanNumber) {
         LoanResponseDto loanResponse= this.loanService.findLoanByNumber(loanNumber);
 
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(loanResponse);
+    }
+
+    @Operation(summary = "Fetch Loans by Customer Email", description = "Fetch all the loans by customer email")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Successfully fetched all the loans by customer email"
+    )
+    @GetMapping("/search-by-customer-email")
+    public ResponseEntity<List<LoanResponseDto>> findAllLoansByCustomerEmail(@RequestParam @Size(min = 3, max = 50, message = "Customer email must have 3-50 characters") @Email(message = "Email must be in valid format") String customerEmail) {
+        List<LoanResponseDto> loans= this.loanService.findAllLoansByCustomerEmail(customerEmail);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(loans);
     }
 
     @Operation(summary = "Find Loan by Id", description = "Fetch a single loan by id from request params")

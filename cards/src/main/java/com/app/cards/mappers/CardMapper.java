@@ -10,6 +10,7 @@ public class CardMapper {
     public CardEntity toEntity(CardRequestDto cardRequestDto) {
         CardEntity cardEntity= new CardEntity();
 
+        cardEntity.setCustomerEmail(cardRequestDto.customerEmail());
         cardEntity.setCardNumber(cardRequestDto.cardNumber());
         cardEntity.setCardType(cardRequestDto.cardType());
         cardEntity.setTotalLimit(cardRequestDto.totalLimit());
@@ -22,6 +23,7 @@ public class CardMapper {
     public CardResponseDto toResponseDto(CardEntity cardEntity) {
         return new CardResponseDto(
                 cardEntity.getId(),
+                cardEntity.getCustomerEmail(),
                 cardEntity.getCardNumber(),
                 cardEntity.getCardType(),
                 cardEntity.getTotalLimit(),

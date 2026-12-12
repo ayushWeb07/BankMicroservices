@@ -10,6 +10,7 @@ public interface ILoanService {
     List<LoanResponseDto> findAllLoans();
     LoanResponseDto findLoanById(Long id);
     LoanResponseDto findLoanByNumber(String loanNumber);
+    List<LoanResponseDto> findAllLoansByCustomerEmail(String customerEmail);
     void createLoan(LoanRequestDto loanRequestDto);
     void updateLoanById(Long id, UpdateLoanDto updateLoanDto);
     void deleteLoan(Long id);
