@@ -4,6 +4,9 @@ import com.app.accounts.dtos.ClientResponseDto;
 import com.app.accounts.dtos.customers.CustomerRequestDto;
 import com.app.accounts.dtos.customers.CustomerResponseDto;
 import com.app.accounts.services.customers.ICustomerService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
@@ -19,9 +22,15 @@ import java.util.List;
 @RequestMapping(value = "/api/customers", produces = {MediaType.APPLICATION_JSON_VALUE})
 @RequiredArgsConstructor
 @Validated
+@Tag(name = "Customers Rest API", description = "CRUD operations related to Customers")
 public class CustomerController {
     private final ICustomerService customerService;
 
+    @Operation(summary = "Create a Customer", description = "Create and validate customer by taking input from request body")
+    @ApiResponse(
+            responseCode = "201",
+            description = "Successfully created the new customer"
+    )
     @PostMapping
     public ResponseEntity<ClientResponseDto> createCustomer(@Valid @RequestBody CustomerRequestDto customerRequestDto) {
         this.customerService.createCustomer(customerRequestDto);
@@ -36,6 +45,12 @@ public class CustomerController {
                 .body(clientResponse);
     }
 
+
+    @Operation(summary = "Find all Customers", description = "Fetch all the customers")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Successfully fetched all the customers"
+    )
     @GetMapping
     public ResponseEntity<List<CustomerResponseDto>> findAllCustomers() {
         List<CustomerResponseDto> customers = this.customerService.findAllCustomers();
@@ -45,6 +60,12 @@ public class CustomerController {
                 .body(customers);
     }
 
+
+    @Operation(summary = "Find Customer by Id", description = "Fetch a single customer by id from request params")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Successfully fetched the customer by id"
+    )
     @GetMapping("/{id}")
     public ResponseEntity<CustomerResponseDto> findCustomerById(@PathVariable("id") @Positive Long id) {
         CustomerResponseDto customerResponse= this.customerService.findCustomerById(id);
@@ -54,6 +75,12 @@ public class CustomerController {
                 .body(customerResponse);
     }
 
+
+    @Operation(summary = "Update Customer by Id", description = "Partially update customer by id, taking input from request body")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Successfully updated the existing customer"
+    )
     @PatchMapping("/{id}")
     public ResponseEntity<ClientResponseDto> updateCustomerById(@PathVariable("id") @Positive Long id, @Valid @RequestBody CustomerRequestDto customerRequestDto) {
         this.customerService.updateCustomerById(id, customerRequestDto);
@@ -68,6 +95,12 @@ public class CustomerController {
                 .body(clientResponse);
     }
 
+    
+    @Operation(summary = "Delete Customer by Id", description = "Delete customer by id from request params")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Successfully deleted the customer"
+    )
     @DeleteMapping("/{id}")
     public ResponseEntity<ClientResponseDto> deleteCustomer(@PathVariable("id") @Positive Long id) {
         this.customerService.deleteCustomer(id);
