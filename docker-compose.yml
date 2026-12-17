@@ -1,0 +1,31 @@
+services:
+  accounts:
+    image: ayushbommana07/accounts:v1
+    container_name: accounts-ms
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    networks:
+      - bank-microservices
+
+  cards:
+    image: ayushbommana07/cards:v1
+    container_name: cards-ms
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    networks:
+      - bank-microservices
+
+  loans:
+    image: ayushbommana07/loans:v1
+    container_name: loans-ms
+    restart: unless-stopped
+    ports:
+      - "8082:8082"
+    networks:
+      - bank-microservices
+
+networks:
+  bank-microservices:
+    driver: bridge
