@@ -1,5 +1,6 @@
 package com.app.accounts.controllers;
 
+import com.app.accounts.dtos.AccountPropertiesDto;
 import com.app.accounts.dtos.JavaVersionResponseDto;
 import com.app.accounts.dtos.ServiceInfoResponseDto;
 import com.app.accounts.dtos.ClientResponseDto;
@@ -30,13 +31,14 @@ public class AccountController {
     private final String serviceVersion;
     private final String serviceName;
     private final Environment environment;
+    private final AccountPropertiesDto accountProperties;
 
-
-    public AccountController(IAccountService accountService, @Value("${service.name}") String serviceName, @Value("${service.version}") String serviceVersion, Environment environment) {
+    public AccountController(IAccountService accountService, @Value("${service.name}") String serviceName, @Value("${service.version}") String serviceVersion, Environment environment, AccountPropertiesDto accountProperties) {
         this.accountService= accountService;
         this.serviceName= serviceName;
         this.serviceVersion= serviceVersion;
         this.environment= environment;
+        this.accountProperties= accountProperties;
     }
 
     @Operation(summary = "Create an Account", description = "Create and validate account by taking input from request body")
@@ -152,4 +154,15 @@ public class AccountController {
                 .body(new JavaVersionResponseDto(this.environment.getProperty("JAVA_HOME")));
     }
 
+    @Operation(summary = "Fetch the Account Properties", description = "Fetches the account properties being used in the microservice")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Fetches the account properties"
+    )
+    @GetMapping("/account-properties")
+    public ResponseEntity<AccountPropertiesDto> fetchAccountProperties() {
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(this.accountProperties);
+    }
 }
