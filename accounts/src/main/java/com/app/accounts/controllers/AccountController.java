@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
@@ -25,21 +26,10 @@ import java.util.List;
 @RestController
 @RequestMapping(value = "/api/accounts", produces = {MediaType.APPLICATION_JSON_VALUE})
 @Validated
+@RequiredArgsConstructor
 @Tag(name = "Accounts Rest API", description = "CRUD operations related to Accounts")
 public class AccountController {
     private final IAccountService accountService;
-    private final String serviceVersion;
-    private final String serviceName;
-    private final Environment environment;
-    private final AccountPropertiesDto accountProperties;
-
-    public AccountController(IAccountService accountService, @Value("${service.name}") String serviceName, @Value("${service.version}") String serviceVersion, Environment environment, AccountPropertiesDto accountProperties) {
-        this.accountService= accountService;
-        this.serviceName= serviceName;
-        this.serviceVersion= serviceVersion;
-        this.environment= environment;
-        this.accountProperties= accountProperties;
-    }
 
     @Operation(summary = "Create an Account", description = "Create and validate account by taking input from request body")
     @ApiResponse(
@@ -128,41 +118,5 @@ public class AccountController {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(clientResponse);
-    }
-
-    @Operation(summary = "Fetch the Service Info", description = "Fetches the info of the microservice")
-    @ApiResponse(
-            responseCode = "200",
-            description = "Fetches the services info like the version and name"
-    )
-    @GetMapping("/service-info")
-    public ResponseEntity<ServiceInfoResponseDto> fetchServiceInfo() {
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .body(new ServiceInfoResponseDto(this.serviceName, this.serviceVersion));
-    }
-
-    @Operation(summary = "Fetch the Java Version", description = "Fetches the version of java being used in the microservice")
-    @ApiResponse(
-            responseCode = "200",
-            description = "Fetches the java version"
-    )
-    @GetMapping("/java-version")
-    public ResponseEntity<JavaVersionResponseDto> fetchJavaVersion() {
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .body(new JavaVersionResponseDto(this.environment.getProperty("JAVA_HOME")));
-    }
-
-    @Operation(summary = "Fetch the Account Properties", description = "Fetches the account properties being used in the microservice")
-    @ApiResponse(
-            responseCode = "200",
-            description = "Fetches the account properties"
-    )
-    @GetMapping("/account-properties")
-    public ResponseEntity<AccountPropertiesDto> fetchAccountProperties() {
-        return ResponseEntity
-                .status(HttpStatus.OK)
-                .body(this.accountProperties);
     }
 }
