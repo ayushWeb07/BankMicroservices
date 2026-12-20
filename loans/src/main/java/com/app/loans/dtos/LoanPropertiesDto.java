@@ -1,33 +1,38 @@
 package com.app.loans.dtos;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
+@Getter
+@Setter
 @ConfigurationProperties(prefix = "loans")
 @Schema(
         name = "LoanProperties",
         description = "Response containing the loan properties"
 )
-public record LoanPropertiesDto(
-
+public class LoanPropertiesDto {
         @Schema(description = "Email of the support team", example = "john@doe.ai")
-        String supportEmail,
+        private String supportEmail;
 
         @Schema(description = "Contact details of the support team")
-        ContactDto contact) {
+        private ContactDto contact= new ContactDto();
 
+        @Getter
+        @Setter
         @Schema(
                 name = "ContactDetails",
                 description = "Contact details of the support team"
         )
-        public record ContactDto(
-
+        public static class ContactDto {
                 @Schema(description = "Contact phone number of the support team", example = "121212121")
-                String phone,
+                private String phone;
 
                 @Schema(description = "Contact within these work hours", example = "9-5")
-                String hours,
+                private String hours;
 
                 @Schema(description = "Name of the support team", example = "john")
-                String name) {}
+                private String name;
+        }
 }
