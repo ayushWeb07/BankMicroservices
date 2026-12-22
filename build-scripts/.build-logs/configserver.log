@@ -22,7 +22,7 @@ WARNING: Mutating final fields will be blocked in a future release unless final 
 [INFO] --- jib:3.5.4:dockerBuild (default-cli) @ configserver ---
 [WARNING] 'mainClass' configured in 'maven-jar-plugin' is not a valid Java class: ${start-class}
 [INFO] 
-[INFO] Containerizing application to Docker daemon as ayushbommana07/configserver:v3...
+[INFO] Containerizing application to Docker daemon as ayushbommana07/configserver:v4...
 [WARNING] Base image 'eclipse-temurin:25-jre' does not use a specific image digest - build may not be reproducible
 [INFO] Executing tasks:
 [INFO] [                              ] 0.0% complete
@@ -36,90 +36,89 @@ WARNING: Mutating final fields will be blocked in a future release unless final 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [                              ] 0.0% complete
-[INFO] > launching application layer builders
+[INFO] > building dependencies layer
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [                              ] 0.0% complete
+[INFO] > building dependencies layer
 [INFO] > pulling base image manifest
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [                              ] 0.0% complete
-[INFO] > launching application layer builders
+[INFO] > building dependencies layer
 [INFO] > trying mirrors
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [                              ] 0.0% complete
-[INFO] > trying mirrors
-[INFO] > building resources layer
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [==                            ] 5.0% complete
+[INFO] > building dependencies layer
 [INFO] > pulling base image manifest
-[INFO] > building resources layer
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [==                            ] 5.0% complete
-[INFO] > building resources layer
-[INFO] > pulling base image manifest and container config
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [==                            ] 5.0% complete
-[INFO] > building resources layer
-[INFO] > pulling base image manifest and container config
-[INFO] > building dependencies layer
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [==                            ] 5.0% complete
-[INFO] > building resources layer
-[INFO] > pulling base image manifest and container config
-[INFO] > building dependencies layer
-[INFO] > building classes layer
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [==                            ] 5.0% complete
-[INFO] > building resources layer
-[INFO] > pulling base image manifest and container config
-[INFO] > building dependencies layer
-[INFO] > building classes layer
 [INFO] > building jvm arg files layer
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [==                            ] 5.0% complete
+[INFO] > building dependencies layer
+[INFO] > pulling base image manifest
+[INFO] > building jvm arg files layer
+[INFO] > building resources layer
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [==                            ] 5.0% complete
+[INFO] > building dependencies layer
+[INFO] > pulling base image manifest
+[INFO] > building jvm arg files layer
+[INFO] > building resources layer
+[INFO] > building classes layer
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [==                            ] 5.0% complete
+[INFO] > building dependencies layer
+[INFO] > building jvm arg files layer
+[INFO] > building resources layer
+[INFO] > building classes layer
+[INFO] > pulling base image manifest and container config
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [===                           ] 10.0% complete
-[INFO] > building resources layer
-[INFO] > pulling base image manifest and container config
 [INFO] > building dependencies layer
-[INFO] > building jvm arg files layer
+[INFO] > building resources layer
+[INFO] > building classes layer
+[INFO] > pulling base image manifest and container config
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [=====                         ] 15.0% complete
+[INFO] > building resources layer
+[INFO] > building classes layer
 [INFO] > pulling base image manifest and container config
-[INFO] > building dependencies layer
-[INFO] > building jvm arg files layer
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [======                        ] 20.0% complete
+[INFO] > building resources layer
 [INFO] > pulling base image manifest and container config
-[INFO] > building dependencies layer
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [========                      ] 25.0% complete
+[INFO] > pulling base image manifest and container config
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [=========                     ] 30.0% complete
 [INFO] > pulling base image manifest
-[INFO] > building dependencies layer
 [INFO] 
 [INFO] 
 [INFO] The base image requires auth. Trying again for eclipse-temurin:25-jre...
 [INFO] Executing tasks:
-[INFO] [========                      ] 25.0% complete
+[INFO] [=========                     ] 30.0% complete
 [INFO] > pulling base image manifest
-[INFO] > building dependencies layer
 [INFO] 
 [WARNING] 
 [WARNING] The credential helper (docker-credential-desktop) has nothing for server URL: registry-1.docker.io
@@ -129,9 +128,8 @@ Got output:
 credentials not found in native keychain
 
 [INFO] Executing tasks:
-[INFO] [========                      ] 25.0% complete
+[INFO] [=========                     ] 30.0% complete
 [INFO] > pulling base image manifest
-[INFO] > building dependencies layer
 [INFO] 
 [WARNING] 
 [WARNING] The credential helper (docker-credential-desktop) has nothing for server URL: registry.hub.docker.com
@@ -141,190 +139,162 @@ Got output:
 credentials not found in native keychain
 
 [INFO] Executing tasks:
-[INFO] [========                      ] 25.0% complete
+[INFO] [=========                     ] 30.0% complete
 [INFO] > pulling base image manifest
-[INFO] > building dependencies layer
 [INFO] 
 [INFO] 
 [INFO] Using credentials from Docker config (C:\Users\Ayush\.docker\config.json) for eclipse-temurin:25-jre
 [INFO] Executing tasks:
-[INFO] [========                      ] 25.0% complete
+[INFO] [=========                     ] 30.0% complete
 [INFO] > pulling base image manifest
-[INFO] > building dependencies layer
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [========                      ] 25.0% complete
-[INFO] > building dependencies layer
+[INFO] [=========                     ] 30.0% complete
 [INFO] > pulling base image manifest and container config
 [INFO] 
 [INFO] 
 [INFO] Using base image with digest: sha256:daac5882d913911e9e6a8636545b89fa774963a97a2f18f57825d288246ff15a
 [INFO] Executing tasks:
-[INFO] [========                      ] 25.0% complete
-[INFO] > building dependencies layer
+[INFO] [=========                     ] 30.0% complete
 [INFO] > pulling base image manifest and container config
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [========                      ] 27.5% complete
-[INFO] > building dependencies layer
+[INFO] [==========                    ] 32.5% complete
 [INFO] > pulling base image manifest and container config
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [========                      ] 27.5% complete
-[INFO] > building dependencies layer
+[INFO] [==========                    ] 32.5% complete
 [INFO] > pulling platform-specific manifests and conta...
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [=========                     ] 28.8% complete
-[INFO] > building dependencies layer
+[INFO] [==========                    ] 33.8% complete
 [INFO] > pulling platform-specific manifests and conta...
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [=========                     ] 28.8% complete
-[INFO] > building dependencies layer
+[INFO] [==========                    ] 33.8% complete
 [INFO] > pull container configuration sha256:a13993803...
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [=========                     ] 30.0% complete
+[INFO] [===========                   ] 35.0% complete
 [INFO] > pulling base image manifest
-[INFO] > building dependencies layer
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========                   ] 35.0% complete
-[INFO] > building dependencies layer
+[INFO] [============                  ] 40.0% complete
+[INFO] > building image to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========                   ] 35.0% complete
-[INFO] > building dependencies layer
+[INFO] [============                  ] 40.0% complete
 [INFO] > scheduling obtaining base images layers
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========                   ] 35.0% complete
-[INFO] > building dependencies layer
+[INFO] [============                  ] 40.0% complete
 [INFO] > launching base image layer pullers
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========                   ] 35.0% complete
-[INFO] > building dependencies layer
-[INFO] > checking base image layer sha256:01c096456c16...
-[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] [============                  ] 40.0% complete
+[INFO] > checking base image layer sha256:4f4fb700ef54...
 [INFO] > checking base image layer sha256:07873f573b71...
+[INFO] > checking base image layer sha256:246fc3f175b8...
 [INFO] > checking base image layer sha256:061e132f6062...
+[INFO] > checking base image layer sha256:01c096456c16...
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========                   ] 35.0% complete
-[INFO] > building dependencies layer
-[INFO] > checking base image layer sha256:01c096456c16...
-[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] [============                  ] 40.0% complete
+[INFO] > checking base image layer sha256:4f4fb700ef54...
 [INFO] > checking base image layer sha256:07873f573b71...
+[INFO] > checking base image layer sha256:246fc3f175b8...
 [INFO] > checking base image layer sha256:061e132f6062...
+[INFO] > checking base image layer sha256:01c096456c16...
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========                   ] 35.0% complete
-[INFO] > building dependencies layer
-[INFO] > checking base image layer sha256:01c096456c16...
-[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] [============                  ] 40.0% complete
+[INFO] > checking base image layer sha256:4f4fb700ef54...
 [INFO] > checking base image layer sha256:07873f573b71...
+[INFO] > checking base image layer sha256:246fc3f175b8...
 [INFO] > checking base image layer sha256:061e132f6062...
+[INFO] > checking base image layer sha256:01c096456c16...
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========                   ] 35.0% complete
-[INFO] > building dependencies layer
-[INFO] > checking base image layer sha256:01c096456c16...
-[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] [============                  ] 40.0% complete
+[INFO] > checking base image layer sha256:4f4fb700ef54...
 [INFO] > checking base image layer sha256:07873f573b71...
+[INFO] > checking base image layer sha256:246fc3f175b8...
 [INFO] > checking base image layer sha256:061e132f6062...
+[INFO] > checking base image layer sha256:01c096456c16...
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========                   ] 35.0% complete
-[INFO] > building dependencies layer
-[INFO] > checking base image layer sha256:01c096456c16...
-[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] [============                  ] 40.0% complete
+[INFO] > checking base image layer sha256:4f4fb700ef54...
 [INFO] > checking base image layer sha256:07873f573b71...
+[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] > checking base image layer sha256:061e132f6062...
+[INFO] > checking base image layer sha256:01c096456c16...
+[INFO] > scheduling building manifests
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [============                  ] 40.0% complete
+[INFO] > checking base image layer sha256:4f4fb700ef54...
+[INFO] > checking base image layer sha256:07873f573b71...
+[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] > checking base image layer sha256:061e132f6062...
+[INFO] > checking base image layer sha256:01c096456c16...
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [=============                 ] 43.3% complete
+[INFO] > checking base image layer sha256:07873f573b71...
+[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] > checking base image layer sha256:061e132f6062...
+[INFO] > checking base image layer sha256:01c096456c16...
+[INFO] > scheduling building manifests
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [==============                ] 46.7% complete
+[INFO] > checking base image layer sha256:07873f573b71...
+[INFO] > checking base image layer sha256:246fc3f175b8...
 [INFO] > checking base image layer sha256:061e132f6062...
 [INFO] > scheduling building manifests
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========                   ] 35.0% complete
-[INFO] > building dependencies layer
-[INFO] > checking base image layer sha256:01c096456c16...
-[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] [===============               ] 50.0% complete
 [INFO] > checking base image layer sha256:07873f573b71...
-[INFO] > checking base image layer sha256:061e132f6062...
+[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] > scheduling building manifests
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [================              ] 53.3% complete
+[INFO] > checking base image layer sha256:246fc3f175b8...
+[INFO] > scheduling building manifests
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [=================             ] 56.7% complete
+[INFO] > launching base image layer pullers
+[INFO] > scheduling building manifests
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [=================             ] 56.7% complete
 [INFO] > scheduling building manifests
 [INFO] > checking base image layer sha256:298e56ea5cfc...
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [===========                   ] 35.0% complete
-[INFO] > building dependencies layer
-[INFO] > checking base image layer sha256:01c096456c16...
-[INFO] > checking base image layer sha256:246fc3f175b8...
-[INFO] > checking base image layer sha256:07873f573b71...
-[INFO] > checking base image layer sha256:061e132f6062...
-[INFO] > scheduling building manifests
-[INFO] > checking base image layer sha256:298e56ea5cfc...
-[INFO] > checking base image layer sha256:4f4fb700ef54...
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [=============                 ] 41.7% complete
-[INFO] > building dependencies layer
-[INFO] > scheduling building manifests
-[INFO] > checking base image layer sha256:298e56ea5cfc...
-[INFO] > checking base image layer sha256:4f4fb700ef54...
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [===============               ] 48.3% complete
-[INFO] > building dependencies layer
-[INFO] > scheduling building manifests
-[INFO] > checking base image layer sha256:298e56ea5cfc...
-[INFO] > checking base image layer sha256:4f4fb700ef54...
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [===============               ] 48.3% complete
-[INFO] > building dependencies layer
-[INFO] > scheduling building manifests
-[INFO] > checking base image layer sha256:298e56ea5cfc...
-[INFO] > checking base image layer sha256:4f4fb700ef54...
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [================              ] 51.7% complete
-[INFO] > building dependencies layer
-[INFO] > scheduling building manifests
-[INFO] > checking base image layer sha256:4f4fb700ef54...
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [===============               ] 48.3% complete
-[INFO] > building dependencies layer
-[INFO] > scheduling building manifests
-[INFO] > checking base image layer sha256:298e56ea5cfc...
-[INFO] > checking base image layer sha256:4f4fb700ef54...
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [=================             ] 55.0% complete
-[INFO] > building dependencies layer
-[INFO] > scheduling building manifests
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
@@ -380,12 +350,12 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [========================      ] 80.5% complete
+[INFO] [========================      ] 80.6% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [========================      ] 80.6% complete
+[INFO] [========================      ] 80.7% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -395,12 +365,17 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [========================      ] 80.9% complete
+[INFO] [========================      ] 81.0% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [========================      ] 81.1% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [========================      ] 81.2% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -435,11 +410,6 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [=========================     ] 81.9% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
 [INFO] [=========================     ] 82.0% complete
 [INFO] > loading to Docker daemon
 [INFO] 
@@ -450,22 +420,17 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [=========================     ] 82.3% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
 [INFO] [=========================     ] 82.4% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [=========================     ] 82.5% complete
+[INFO] [=========================     ] 82.6% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [=========================     ] 82.6% complete
+[INFO] [=========================     ] 82.7% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -491,11 +456,6 @@ credentials not found in native keychain
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [=========================     ] 83.2% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [=========================     ] 83.3% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -530,11 +490,6 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [=========================     ] 84.0% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
 [INFO] [=========================     ] 84.1% complete
 [INFO] > loading to Docker daemon
 [INFO] 
@@ -545,12 +500,17 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
+[INFO] [=========================     ] 84.3% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
 [INFO] [=========================     ] 84.4% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [=========================     ] 84.5% complete
+[INFO] [=========================     ] 84.6% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -576,11 +536,6 @@ credentials not found in native keychain
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [==========================    ] 85.1% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [==========================    ] 85.2% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -645,17 +600,12 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [==========================    ] 86.5% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
 [INFO] [==========================    ] 86.6% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [==========================    ] 86.8% complete
+[INFO] [==========================    ] 86.7% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -680,12 +630,17 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [==========================    ] 87.3% complete
+[INFO] [==========================    ] 87.4% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [==========================    ] 87.5% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [==========================    ] 87.6% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -720,7 +675,17 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
+[INFO] [===========================   ] 88.3% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
 [INFO] [===========================   ] 88.4% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [===========================   ] 88.5% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -735,17 +700,22 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
+[INFO] [===========================   ] 88.8% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
 [INFO] [===========================   ] 88.9% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========================   ] 89.1% complete
+[INFO] [===========================   ] 89.0% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========================   ] 89.2% complete
+[INFO] [===========================   ] 89.1% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -756,11 +726,6 @@ credentials not found in native keychain
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [===========================   ] 89.4% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [===========================   ] 89.5% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -785,7 +750,17 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
+[INFO] [===========================   ] 90.0% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
 [INFO] [===========================   ] 90.1% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [===========================   ] 90.2% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -800,17 +775,7 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========================   ] 90.5% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
 [INFO] [===========================   ] 90.6% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [===========================   ] 90.7% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -820,12 +785,12 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========================   ] 91.0% complete
+[INFO] [===========================   ] 90.9% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========================   ] 91.1% complete
+[INFO] [===========================   ] 91.0% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -835,7 +800,7 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [===========================   ] 91.4% complete
+[INFO] [===========================   ] 91.3% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -850,12 +815,12 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [============================  ] 91.7% complete
+[INFO] [===========================   ] 91.7% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [============================  ] 91.8% complete
+[INFO] [============================  ] 91.7% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -890,7 +855,7 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [============================  ] 92.5% complete
+[INFO] [============================  ] 92.6% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -935,11 +900,6 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [============================  ] 93.5% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
 [INFO] [============================  ] 93.6% complete
 [INFO] > loading to Docker daemon
 [INFO] 
@@ -951,6 +911,11 @@ credentials not found in native keychain
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [============================  ] 93.8% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [============================  ] 93.9% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -985,6 +950,11 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
+[INFO] [============================  ] 94.7% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
 [INFO] [============================  ] 94.8% complete
 [INFO] > loading to Docker daemon
 [INFO] 
@@ -1000,22 +970,22 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [============================= ] 95.1% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
 [INFO] [============================= ] 95.2% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [============================= ] 95.4% complete
+[INFO] [============================= ] 95.3% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [============================= ] 95.5% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
+[INFO] [============================= ] 95.6% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -1030,12 +1000,17 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
+[INFO] [============================= ] 95.9% complete
+[INFO] > loading to Docker daemon
+[INFO] 
+[INFO] 
+[INFO] Executing tasks:
 [INFO] [============================= ] 96.0% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [============================= ] 96.1% complete
+[INFO] [============================= ] 96.2% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -1075,22 +1050,12 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [============================= ] 97.1% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
 [INFO] [============================= ] 97.2% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [============================= ] 97.3% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [============================= ] 97.4% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -1111,11 +1076,6 @@ credentials not found in native keychain
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [============================= ] 97.8% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [============================= ] 97.9% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -1170,22 +1130,12 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [==============================] 99.1% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
 [INFO] [==============================] 99.2% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
 [INFO] [==============================] 99.3% complete
-[INFO] > loading to Docker daemon
-[INFO] 
-[INFO] 
-[INFO] Executing tasks:
-[INFO] [==============================] 99.4% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -1210,7 +1160,7 @@ credentials not found in native keychain
 [INFO] 
 [INFO] 
 [INFO] Executing tasks:
-[INFO] [==============================] 100.0% complete
+[INFO] [==============================] 99.9% complete
 [INFO] > loading to Docker daemon
 [INFO] 
 [INFO] 
@@ -1223,218 +1173,184 @@ credentials not found in native keychain
 [INFO] [==============================] 100.0% complete
 [INFO] 
 [INFO] 
-[INFO] Built image to Docker daemon as ayushbommana07/configserver:v3
+[INFO] Built image to Docker daemon as ayushbommana07/configserver:v4
 [INFO] Executing tasks:
 [INFO] [==============================] 100.0% complete
 [INFO] 
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  01:35 min
-[INFO] Finished at: 2026-12-21T01:10:54+05:30
+[INFO] Total time:  01:24 min
+[INFO] Finished at: 2026-12-23T01:19:22+05:30
 [INFO] ------------------------------------------------------------------------
 The push refers to repository [docker.io/ayushbommana07/configserver]
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
-246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
-856e2587fc4f: Waiting
-01c096456c16: Waiting
-5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-4f4fb700ef54: Waiting
-856e2587fc4f: Waiting
-01c096456c16: Waiting
-5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
 246fc3f175b8: Waiting
 01c096456c16: Waiting
-5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
-246fc3f175b8: Waiting
 4f4fb700ef54: Waiting
+07873f573b71: Waiting
+6a093924af19: Waiting
+07add364c7fa: Waiting
+298e56ea5cfc: Waiting
+061e132f6062: Waiting
 856e2587fc4f: Waiting
 5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
-246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
 856e2587fc4f: Waiting
+5cbf259f532e: Waiting
+246fc3f175b8: Waiting
 01c096456c16: Waiting
-856e2587fc4f: Waiting
-01c096456c16: Waiting
-5cbf259f532e: Waiting
+4f4fb700ef54: Waiting
 07873f573b71: Waiting
+6a093924af19: Waiting
+07add364c7fa: Waiting
 298e56ea5cfc: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
 061e132f6062: Waiting
-246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
-246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
-856e2587fc4f: Waiting
 01c096456c16: Waiting
-5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-01c096456c16: Waiting
-5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
-246fc3f175b8: Waiting
 4f4fb700ef54: Waiting
+07873f573b71: Waiting
+6a093924af19: Waiting
+07add364c7fa: Waiting
+298e56ea5cfc: Waiting
+061e132f6062: Waiting
 856e2587fc4f: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
+5cbf259f532e: Waiting
 246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
-856e2587fc4f: Waiting
+246fc3f175b8: Waiting
 01c096456c16: Waiting
-5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-07add364c7fa: Waiting
 4f4fb700ef54: Waiting
+07873f573b71: Waiting
+6a093924af19: Waiting
+07add364c7fa: Waiting
+298e56ea5cfc: Waiting
+061e132f6062: Waiting
 856e2587fc4f: Waiting
-01c096456c16: Waiting
 5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
-246fc3f175b8: Waiting
-061e132f6062: Waiting
-246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
 856e2587fc4f: Waiting
-01c096456c16: Waiting
 5cbf259f532e: Waiting
+246fc3f175b8: Waiting
+01c096456c16: Waiting
+4f4fb700ef54: Waiting
 07873f573b71: Waiting
-298e56ea5cfc: Waiting
+6a093924af19: Waiting
 07add364c7fa: Waiting
-9921706596dd: Waiting
+298e56ea5cfc: Waiting
+061e132f6062: Waiting
 856e2587fc4f: Waiting
-01c096456c16: Waiting
 5cbf259f532e: Waiting
+246fc3f175b8: Waiting
+01c096456c16: Waiting
+4f4fb700ef54: Waiting
 07873f573b71: Waiting
-298e56ea5cfc: Waiting
+6a093924af19: Waiting
 07add364c7fa: Waiting
-9921706596dd: Waiting
+298e56ea5cfc: Waiting
 061e132f6062: Waiting
-246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
-246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
 856e2587fc4f: Waiting
-01c096456c16: Waiting
 5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
 246fc3f175b8: Waiting
+01c096456c16: Waiting
 4f4fb700ef54: Waiting
+07873f573b71: Waiting
+6a093924af19: Waiting
+07add364c7fa: Waiting
+298e56ea5cfc: Waiting
+061e132f6062: Waiting
+07add364c7fa: Waiting
+298e56ea5cfc: Waiting
+061e132f6062: Waiting
 856e2587fc4f: Waiting
-01c096456c16: Waiting
 5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
 246fc3f175b8: Waiting
+01c096456c16: Waiting
 4f4fb700ef54: Waiting
+07873f573b71: Waiting
+6a093924af19: Waiting
+246fc3f175b8: Waiting
+01c096456c16: Waiting
+4f4fb700ef54: Waiting
+07873f573b71: Waiting
+6a093924af19: Waiting
+07add364c7fa: Waiting
+298e56ea5cfc: Waiting
+061e132f6062: Waiting
 856e2587fc4f: Waiting
-01c096456c16: Waiting
 5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-01c096456c16: Waiting
-5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
 07add364c7fa: Waiting
-9921706596dd: Waiting
+298e56ea5cfc: Waiting
 061e132f6062: Waiting
-246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
 856e2587fc4f: Waiting
+5cbf259f532e: Waiting
+246fc3f175b8: Waiting
 01c096456c16: Waiting
-5cbf259f532e: Waiting
+4f4fb700ef54: Waiting
 07873f573b71: Waiting
-298e56ea5cfc: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
+6a093924af19: Waiting
 246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
-856e2587fc4f: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
-246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
-856e2587fc4f: Waiting
 01c096456c16: Waiting
-5cbf259f532e: Waiting
-07873f573b71: Waiting
-298e56ea5cfc: Waiting
-07add364c7fa: Waiting
-9921706596dd: Waiting
-061e132f6062: Waiting
-246fc3f175b8: Waiting
 4f4fb700ef54: Waiting
+07873f573b71: Waiting
+6a093924af19: Waiting
+07add364c7fa: Waiting
+298e56ea5cfc: Waiting
+061e132f6062: Waiting
 856e2587fc4f: Waiting
-01c096456c16: Waiting
 5cbf259f532e: Waiting
+4f4fb700ef54: Waiting
 07873f573b71: Waiting
+6a093924af19: Waiting
+07add364c7fa: Waiting
 298e56ea5cfc: Waiting
-07add364c7fa: Waiting
 061e132f6062: Waiting
-246fc3f175b8: Waiting
-4f4fb700ef54: Waiting
-01c096456c16: Mounted from ayushbommana07/cards
+856e2587fc4f: Waiting
 5cbf259f532e: Waiting
+246fc3f175b8: Waiting
+01c096456c16: Waiting
+246fc3f175b8: Waiting
+01c096456c16: Waiting
+4f4fb700ef54: Waiting
 07873f573b71: Waiting
-298e56ea5cfc: Mounted from ayushbommana07/cards
-07add364c7fa: Waiting
+6a093924af19: Waiting
+07add364c7fa: Layer already exists
+298e56ea5cfc: Layer already exists
 061e132f6062: Waiting
+856e2587fc4f: Waiting
+5cbf259f532e: Waiting
 246fc3f175b8: Waiting
+01c096456c16: Waiting
 4f4fb700ef54: Waiting
-5cbf259f532e: Waiting
 07873f573b71: Waiting
-246fc3f175b8: Mounted from ayushbommana07/cards
-4f4fb700ef54: Mounted from ayushbommana07/cards
+6a093924af19: Waiting
+061e132f6062: Waiting
+856e2587fc4f: Waiting
 5cbf259f532e: Waiting
-07873f573b71: Mounted from ayushbommana07/cards
-061e132f6062: Mounted from ayushbommana07/cards
-9921706596dd: Pushed
-856e2587fc4f: Pushed
-07add364c7fa: Pushed
-5cbf259f532e: Pushed
-v3: digest: sha256:79acce0d1f56faf8bbe2fbe489514c74cb18d476e3c4ece2fcc19f64378c74ac size: 1885
+061e132f6062: Waiting
+856e2587fc4f: Waiting
+5cbf259f532e: Waiting
+246fc3f175b8: Waiting
+01c096456c16: Waiting
+4f4fb700ef54: Waiting
+07873f573b71: Waiting
+6a093924af19: Waiting
+5cbf259f532e: Layer already exists
+246fc3f175b8: Waiting
+01c096456c16: Waiting
+4f4fb700ef54: Waiting
+07873f573b71: Waiting
+6a093924af19: Waiting
+061e132f6062: Layer already exists
+856e2587fc4f: Waiting
+246fc3f175b8: Waiting
+01c096456c16: Waiting
+4f4fb700ef54: Waiting
+07873f573b71: Waiting
+6a093924af19: Waiting
+856e2587fc4f: Waiting
+856e2587fc4f: Layer already exists
+246fc3f175b8: Layer already exists
+01c096456c16: Layer already exists
+4f4fb700ef54: Layer already exists
+07873f573b71: Layer already exists
+6a093924af19: Waiting
+6a093924af19: Waiting
+6a093924af19: Waiting
+6a093924af19: Pushed
+v4: digest: sha256:627d539c3f2606ed19eb091e7d184db8a60dad8aff4b2af0688d9d736288f422 size: 1885
