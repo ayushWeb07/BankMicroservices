@@ -1,5 +1,8 @@
 package com.app.accounts.controllers;
 
+import com.app.accounts.dtos.AccountPropertiesDto;
+import com.app.accounts.dtos.JavaVersionResponseDto;
+import com.app.accounts.dtos.ServiceInfoResponseDto;
 import com.app.accounts.dtos.ClientResponseDto;
 import com.app.accounts.dtos.accounts.AccountRequestDto;
 import com.app.accounts.dtos.accounts.AccountResponseDto;
@@ -10,6 +13,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -20,8 +25,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/accounts", produces = {MediaType.APPLICATION_JSON_VALUE})
-@RequiredArgsConstructor
 @Validated
+@RequiredArgsConstructor
 @Tag(name = "Accounts Rest API", description = "CRUD operations related to Accounts")
 public class AccountController {
     private final IAccountService accountService;

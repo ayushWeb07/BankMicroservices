@@ -1,0 +1,78 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: rabbitmq
+    restart: unless-stopped
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 15s
+      timeout: 20s
+      retries: 10
+      start_period: 40s
+    environment:
+      RABBITMQ_DEFAULT_USER: ${SPRING_RABBITMQ_USERNAME:-guest}
+      RABBITMQ_DEFAULT_PASS: ${SPRING_RABBITMQ_PASSWORD:-guest}
+    extends:
+      file: common-config.yml
+      service: network-deploy-service
+
+  configserver:
+    image: ayushbommana07/configserver:${IMAGE_TAG:-v4}
+    container_name: configserver-ms
+    ports:
+      - "8071:8071"
+    extends:
+      file: common-config.yml
+      service: microservice-base-config-service
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8071 && printf 'GET /actuator/health/readiness HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '\"status\":\"UP\"' <&3" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  accounts:
+    image: ayushbommana07/accounts:${IMAGE_TAG:-v4}
+    container_name: accounts-ms
+    ports:
+      - "8080:8080"
+    extends:
+      file: common-config.yml
+      service: microservice-configserver-config-service
+    depends_on:
+      configserver:
+        condition: service_healthy
+
+  cards:
+    image: ayushbommana07/cards:${IMAGE_TAG:-v4}
+    container_name: cards-ms
+    ports:
+      - "8081:8081"
+    extends:
+      file: common-config.yml
+      service: microservice-configserver-config-service
+    depends_on:
+      configserver:
+        condition: service_healthy
+
+  loans:
+    image: ayushbommana07/loans:${IMAGE_TAG:-v4}
+    container_name: loans-ms
+    ports:
+      - "8082:8082"
+    extends:
+      file: common-config.yml
+      service: microservice-configserver-config-service
+    depends_on:
+      configserver:
+        condition: service_healthy
+
+networks:
+  bank-microservices:
+    driver: bridge
