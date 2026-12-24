@@ -19,3 +19,20 @@ services:
     environment:
       SPRING_CONFIG_SERVER_HOST: configserver
       SPRING_PROFILES_ACTIVE: ${SPRING_ACTIVE_PROFILE:-default}
+      DB_USER: ${DB_USER:-root}
+      DB_PASS: ${DB_PASS:-root}
+      DB_PORT: ${DB_PORT:-3306}
+
+  microservice-database-config-service:
+    extends:
+      service: network-deploy-service
+    image: mysql
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:-root}
