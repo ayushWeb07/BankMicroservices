@@ -37,6 +37,42 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  accountsdb:
+    container_name: accounts-db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: ${ACCOUNTS_DB_NAME:-accountsdb}
+    volumes:
+      - accounts_data:/var/lib/mysql
+    extends:
+      file: common-config.yml
+      service: microservice-database-config-service
+
+  cardsdb:
+    container_name: cards-db
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: ${CARDS_DB_NAME:-cardsdb}
+    volumes:
+      - cards_data:/var/lib/mysql
+    extends:
+      file: common-config.yml
+      service: microservice-database-config-service
+
+  loansdb:
+    container_name: loans-db
+    ports:
+      - "3308:3306"
+    environment:
+      MYSQL_DATABASE: ${LOANS_DB_NAME:-loansdb}
+    volumes:
+      - loans_data:/var/lib/mysql
+    extends:
+      file: common-config.yml
+      service: microservice-database-config-service
+
   accounts:
     image: ayushbommana07/accounts:${IMAGE_TAG:-v4}
     container_name: accounts-ms
@@ -45,8 +81,13 @@ services:
     extends:
       file: common-config.yml
       service: microservice-configserver-config-service
+    environment:
+      DB_HOST: ${ACCOUNTS_DB_HOST:-accountsdb}
+      DB_NAME: ${ACCOUNTS_DB_NAME:-accountsdb}
     depends_on:
       configserver:
+        condition: service_healthy
+      accountsdb:
         condition: service_healthy
 
   cards:
@@ -57,8 +98,13 @@ services:
     extends:
       file: common-config.yml
       service: microservice-configserver-config-service
+    environment:
+      DB_HOST: ${CARDS_DB_HOST:-cardsdb}
+      DB_NAME: ${CARDS_DB_NAME:-cardsdb}
     depends_on:
       configserver:
+        condition: service_healthy
+      cardsdb:
         condition: service_healthy
 
   loans:
@@ -69,10 +115,20 @@ services:
     extends:
       file: common-config.yml
       service: microservice-configserver-config-service
+    environment:
+      DB_HOST: ${LOANS_DB_HOST:-loansdb}
+      DB_NAME: ${LOANS_DB_NAME:-loansdb}
     depends_on:
       configserver:
+        condition: service_healthy
+      loansdb:
         condition: service_healthy
 
 networks:
   bank-microservices:
     driver: bridge
+
+volumes:
+  accounts_data:
+  cards_data:
+  loans_data:
