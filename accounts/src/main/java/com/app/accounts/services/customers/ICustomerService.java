@@ -1,5 +1,6 @@
 package com.app.accounts.services.customers;
 
+import com.app.accounts.dtos.customers.CustomerDetailsDto;
 import com.app.accounts.dtos.customers.CustomerRequestDto;
 import com.app.accounts.dtos.customers.CustomerResponseDto;
 
@@ -12,4 +13,5 @@ public interface ICustomerService {
     void createCustomer(CustomerRequestDto customerRequestDto);
     void updateCustomerById(Long id, CustomerRequestDto customerRequestDto);
     void deleteCustomer(Long id);
+    CustomerDetailsDto fetchCustomerDetails(String email);
 }

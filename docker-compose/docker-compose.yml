@@ -37,6 +37,26 @@ services:
       rabbitmq:
         condition: service_healthy
 
+  eurekaserver:
+    image: ayushbommana07/eurekaserver:${IMAGE_TAG:-v4}
+    container_name: eurekaserver-ms
+    ports:
+      - "8070:8070"
+    extends:
+      file: common-config.yml
+      service: microservice-eurekaserver-config-service
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8070 && printf 'GET /actuator/health/readiness HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '\"status\":\"UP\"' <&3" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      configserver:
+        condition: service_healthy
+
   accountsdb:
     container_name: accounts-db
     ports:
@@ -87,6 +107,8 @@ services:
     depends_on:
       configserver:
         condition: service_healthy
+      eurekaserver:
+        condition: service_healthy
       accountsdb:
         condition: service_healthy
 
@@ -104,6 +126,8 @@ services:
     depends_on:
       configserver:
         condition: service_healthy
+      eurekaserver:
+        condition: service_healthy
       cardsdb:
         condition: service_healthy
 
@@ -120,6 +144,8 @@ services:
       DB_NAME: ${LOANS_DB_NAME:-loansdb}
     depends_on:
       configserver:
+        condition: service_healthy
+      eurekaserver:
         condition: service_healthy
       loansdb:
         condition: service_healthy
