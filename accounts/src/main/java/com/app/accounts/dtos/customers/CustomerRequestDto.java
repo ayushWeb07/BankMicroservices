@@ -23,7 +23,7 @@ public record CustomerRequestDto(
 
         @Schema(description = "Email of the customer", example = "john@doe.com")
         @NotBlank(message = "Email is required")
-        @Size(min = 3, max = 100, message = "Email must have 3-50 characters")
+        @Size(min = 3, max = 50, message = "Email must have 3-50 characters")
         @Email(message = "Email must be in valid format")
         String email
 ) implements Serializable { }

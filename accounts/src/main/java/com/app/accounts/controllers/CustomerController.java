@@ -1,6 +1,7 @@
 package com.app.accounts.controllers;
 
 import com.app.accounts.dtos.ClientResponseDto;
+import com.app.accounts.dtos.customers.CustomerDetailsDto;
 import com.app.accounts.dtos.customers.CustomerRequestDto;
 import com.app.accounts.dtos.customers.CustomerResponseDto;
 import com.app.accounts.services.customers.ICustomerService;
@@ -69,7 +70,7 @@ public class CustomerController {
             description = "Successfully fetched the customer by email"
     )
     @GetMapping("/search")
-    public ResponseEntity<CustomerResponseDto> findCustomerByEmail(@RequestParam @Size(min = 3, max = 100, message = "Email must have 3-50 characters") @Email(message = "Email must be in valid format") String email) {
+    public ResponseEntity<CustomerResponseDto> findCustomerByEmail(@RequestParam @Size(min = 3, max = 50, message = "Email must have 3-50 characters") @Email(message = "Email must be in valid format") String email) {
         CustomerResponseDto customerResponse= this.customerService.findCustomerByEmail(email);
 
         return ResponseEntity
@@ -130,5 +131,19 @@ public class CustomerController {
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(clientResponse);
+    }
+
+    @Operation(summary = "Fetch Customer Details by Email", description = "Fetch customer details by email")
+    @ApiResponse(
+            responseCode = "200",
+            description = "Successfully fetched the customer details by email"
+    )
+    @GetMapping("/customer-details")
+    public ResponseEntity<CustomerDetailsDto> fetchCustomerDetails(@RequestParam @Size(min = 3, max = 50, message = "Email must have 3-50 characters") @Email(message = "Email must be in valid format") String email) {
+        CustomerDetailsDto customerDetails= this.customerService.fetchCustomerDetails(email);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(customerDetails);
     }
 }

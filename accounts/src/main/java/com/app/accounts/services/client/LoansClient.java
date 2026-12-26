@@ -1,0 +1,15 @@
+package com.app.accounts.services.client;
+
+import com.app.accounts.dtos.loans.LoanResponseDto;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.service.annotation.GetExchange;
+import org.springframework.web.service.annotation.HttpExchange;
+
+import java.util.List;
+
+@HttpExchange("/api/loans")
+public interface LoansClient {
+    @GetExchange("/search-by-customer-email")
+    ResponseEntity<List<LoanResponseDto>> findAllLoansByCustomerEmail(@RequestParam String customerEmail);
+}
