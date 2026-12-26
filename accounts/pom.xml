@@ -170,7 +170,7 @@
                 <version>3.5.4</version>
                 <configuration>
                     <to>
-                        <image>ayushbommana07/${project.artifactId}:v6</image>
+                        <image>ayushbommana07/${project.artifactId}:v8</image>
                     </to>
                 </configuration>
             </plugin>

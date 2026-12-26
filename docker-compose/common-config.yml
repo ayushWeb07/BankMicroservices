@@ -13,11 +13,19 @@ services:
       SPRING_RABBITMQ_PASSWORD: ${SPRING_RABBITMQ_PASSWORD:-guest}
       SPRING_CONFIGSERVER_ENCRYPT_KEY: ${SPRING_CONFIGSERVER_ENCRYPT_KEY}
 
+  microservice-eurekaserver-config-service:
+    extends:
+      service: network-deploy-service
+    restart: unless-stopped
+    environment:
+      SPRING_CONFIG_SERVER_HOST: ${SPRING_CONFIG_SERVER_HOST:-configserver}
+
   microservice-configserver-config-service:
     extends:
       service: microservice-base-config-service
     environment:
-      SPRING_CONFIG_SERVER_HOST: configserver
+      SPRING_CONFIG_SERVER_HOST: ${SPRING_CONFIG_SERVER_HOST:-configserver}
+      SPRING_EUREKA_SERVER_HOST: ${SPRING_EUREKA_SERVER_HOST:-eurekaserver}
       SPRING_PROFILES_ACTIVE: ${SPRING_ACTIVE_PROFILE:-default}
       DB_USER: ${DB_USER:-root}
       DB_PASS: ${DB_PASS:-root}
