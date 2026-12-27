@@ -13,6 +13,8 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -23,11 +25,16 @@ import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/customers", produces = {MediaType.APPLICATION_JSON_VALUE})
-@RequiredArgsConstructor
 @Validated
 @Tag(name = "Customers Rest API", description = "CRUD operations related to Customers")
 public class CustomerController {
     private final ICustomerService customerService;
+    private final Logger logger;
+
+    public CustomerController(ICustomerService customerService) {
+        this.customerService= customerService;
+        this.logger= LoggerFactory.getLogger(CustomerController.class);
+    }
 
     @Operation(summary = "Create a Customer", description = "Create and validate customer by taking input from request body")
     @ApiResponse(
@@ -139,8 +146,9 @@ public class CustomerController {
             description = "Successfully fetched the customer details by email"
     )
     @GetMapping("/customer-details")
-    public ResponseEntity<CustomerDetailsDto> fetchCustomerDetails(@RequestParam @Size(min = 3, max = 50, message = "Email must have 3-50 characters") @Email(message = "Email must be in valid format") String email) {
-        CustomerDetailsDto customerDetails= this.customerService.fetchCustomerDetails(email);
+    public ResponseEntity<CustomerDetailsDto> fetchCustomerDetails(@RequestParam @Size(min = 3, max = 50, message = "Email must have 3-50 characters") @Email(message = "Email must be in valid format") String email, @RequestHeader("correlation-id") String correlationId) {
+        this.logger.debug("correlation-id: {}", correlationId);
+        CustomerDetailsDto customerDetails= this.customerService.fetchCustomerDetails(email, correlationId);
 
         return ResponseEntity
                 .status(HttpStatus.OK)

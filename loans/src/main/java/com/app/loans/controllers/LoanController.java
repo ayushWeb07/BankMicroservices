@@ -14,6 +14,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -24,11 +26,16 @@ import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/loans", produces = {MediaType.APPLICATION_JSON_VALUE})
-@RequiredArgsConstructor
 @Validated
 @Tag(name = "Loans Rest API", description = "CRUD operations related to Loans")
 public class LoanController {
     private final ILoanService loanService;
+    private final Logger logger;
+
+    public LoanController(ILoanService loanService) {
+        this.loanService= loanService;
+        this.logger= LoggerFactory.getLogger(LoanController.class);
+    }
 
     @Operation(summary = "Create a Loan", description = "Create and validate loan by taking input from request body")
     @ApiResponse(
@@ -83,7 +90,8 @@ public class LoanController {
             description = "Successfully fetched all the loans by customer email"
     )
     @GetMapping("/search-by-customer-email")
-    public ResponseEntity<List<LoanResponseDto>> findAllLoansByCustomerEmail(@RequestParam @Size(min = 3, max = 50, message = "Customer email must have 3-50 characters") @Email(message = "Email must be in valid format") String customerEmail) {
+    public ResponseEntity<List<LoanResponseDto>> findAllLoansByCustomerEmail(@RequestParam @Size(min = 3, max = 50, message = "Customer email must have 3-50 characters") @Email(message = "Email must be in valid format") String customerEmail, @RequestHeader("correlation-id") String correlationId) {
+        this.logger.debug("correlation-id: {}", correlationId);
         List<LoanResponseDto> loans= this.loanService.findAllLoansByCustomerEmail(customerEmail);
 
         return ResponseEntity

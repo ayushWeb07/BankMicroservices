@@ -104,6 +104,12 @@ services:
     environment:
       DB_HOST: ${ACCOUNTS_DB_HOST:-accountsdb}
       DB_NAME: ${ACCOUNTS_DB_NAME:-accountsdb}
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health/readiness HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '\"status\":\"UP\"' <&3" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
     depends_on:
       configserver:
         condition: service_healthy
@@ -123,6 +129,12 @@ services:
     environment:
       DB_HOST: ${CARDS_DB_HOST:-cardsdb}
       DB_NAME: ${CARDS_DB_NAME:-cardsdb}
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8081 && printf 'GET /actuator/health/readiness HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '\"status\":\"UP\"' <&3" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
     depends_on:
       configserver:
         condition: service_healthy
@@ -142,12 +154,36 @@ services:
     environment:
       DB_HOST: ${LOANS_DB_HOST:-loansdb}
       DB_NAME: ${LOANS_DB_NAME:-loansdb}
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8082 && printf 'GET /actuator/health/readiness HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && grep -q '\"status\":\"UP\"' <&3" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
     depends_on:
       configserver:
         condition: service_healthy
       eurekaserver:
         condition: service_healthy
       loansdb:
+        condition: service_healthy
+
+  gatewayserver:
+    image: ayushbommana07/gatewayserver:${IMAGE_TAG:-v4}
+    container_name: gatewayserver-ms
+    ports:
+      - "8072:8072"
+    extends:
+      file: common-config.yml
+      service: microservice-eurekaserver-config-service
+    environment:
+      SPRING_EUREKA_SERVER_HOST: ${SPRING_EUREKA_SERVER_HOST:-eurekaserver}
+    depends_on:
+      accounts:
+        condition: service_healthy
+      cards:
+        condition: service_healthy
+      loans:
         condition: service_healthy
 
 networks:
