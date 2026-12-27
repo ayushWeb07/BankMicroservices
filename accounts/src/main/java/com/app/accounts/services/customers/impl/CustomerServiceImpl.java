@@ -106,7 +106,7 @@ public class CustomerServiceImpl implements ICustomerService {
     }
 
     @Override
-    public CustomerDetailsDto fetchCustomerDetails(String email) {
+    public CustomerDetailsDto fetchCustomerDetails(String email, String correlationId) {
         // check if customer even exists by such email
         CustomerEntity existingCustomerEntity= this.customerRepository.findByEmail(email)
                 .orElseThrow(() -> new ResourceNotFoundException(String.format("Customer not found with email: %s", email)));
@@ -116,10 +116,10 @@ public class CustomerServiceImpl implements ICustomerService {
                 .orElseThrow(() -> new ResourceNotFoundException(String.format("Account not found with customer id: %d", existingCustomerEntity.getId())));
 
         // fetch the cards of the customer
-        ResponseEntity<List<CardResponseDto>> allCardsByCustomerEmail= this.cardsClient.findAllCardsByCustomerEmail(email);
+        ResponseEntity<List<CardResponseDto>> allCardsByCustomerEmail= this.cardsClient.findAllCardsByCustomerEmail(email, correlationId);
 
         // fetch the loans of the customer
-        ResponseEntity<List<LoanResponseDto>> allLoansByCustomerEmail = this.loansClient.findAllLoansByCustomerEmail(email);
+        ResponseEntity<List<LoanResponseDto>> allLoansByCustomerEmail = this.loansClient.findAllLoansByCustomerEmail(email, correlationId);
 
         // set other properties of the customer details dto
         CustomerDetailsDto customerDetails= this.customerMapper.toDetailsDto(existingCustomerEntity);

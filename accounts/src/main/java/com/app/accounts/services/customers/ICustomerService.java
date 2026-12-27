@@ -13,5 +13,5 @@ public interface ICustomerService {
     void createCustomer(CustomerRequestDto customerRequestDto);
     void updateCustomerById(Long id, CustomerRequestDto customerRequestDto);
     void deleteCustomer(Long id);
-    CustomerDetailsDto fetchCustomerDetails(String email);
+    CustomerDetailsDto fetchCustomerDetails(String email, String correlationId);
 }

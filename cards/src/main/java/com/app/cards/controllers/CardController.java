@@ -14,6 +14,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -24,11 +26,16 @@ import java.util.List;
 
 @RestController
 @RequestMapping(value = "/api/cards", produces = {MediaType.APPLICATION_JSON_VALUE})
-@RequiredArgsConstructor
 @Validated
 @Tag(name = "Cards Rest API", description = "CRUD operations related to Cards")
 public class CardController {
     private final ICardService cardService;
+    private final Logger logger;
+
+    public CardController(ICardService cardService) {
+        this.cardService= cardService;
+        this.logger= LoggerFactory.getLogger(CardController.class);
+    }
 
     @Operation(summary = "Create a Card", description = "Create and validate card by taking input from request body")
     @ApiResponse(
@@ -86,7 +93,8 @@ public class CardController {
             description = "Successfully fetched all the cards by customer emai;"
     )
     @GetMapping("/search-by-customer-email")
-    public ResponseEntity<List<CardResponseDto>> findAllCardsByCustomerEmail(@RequestParam @Size(min = 3, max = 50, message = "Customer email must have 3-50 characters") @Email(message = "Email must be in valid format") String customerEmail) {
+    public ResponseEntity<List<CardResponseDto>> findAllCardsByCustomerEmail(@RequestParam @Size(min = 3, max = 50, message = "Customer email must have 3-50 characters") @Email(message = "Email must be in valid format") String customerEmail, @RequestHeader("correlation-id") String correlationId) {
+        this.logger.debug("correlation-id: {}", correlationId);
         List<CardResponseDto> cards= this.cardService.findAllCardsByCustomerEmail(customerEmail);
 
         return ResponseEntity
